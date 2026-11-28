@@ -1,0 +1,170 @@
+##### exp0_gate
+rho   P(equiv truth~rival)  mean d_test(truth,rival)  support size
+ 0.0                0.00                     0.639           256
+ 0.5                0.00                     0.645           256
+ 0.9                0.00                     0.649           256
+ 1.0                1.00                     0.645            64
+##### exp1_identifiability
+== cell means (gap = label-free identifiability gap; errors on decoupled test) ==
+ rho    N   gap   bayes_err  sft_ver sft_err  rl_ver  rl_err
+ 0.50    8  0.068    0.065   1.000  0.241   1.000  0.243
+ 0.50   16  0.000    0.000   1.000  0.065   1.000  0.068
+ 0.50   32  0.000    0.000   1.000  0.008   1.000  0.009
+ 0.50   64  0.000    0.000   1.000  0.000   1.000  0.000
+ 0.50  128  0.000    0.000   1.000  0.000   1.000  0.000
+ 0.80    8  0.171    0.166   1.000  0.299   1.000  0.300
+ 0.80   16  0.039    0.039   1.000  0.162   1.000  0.166
+ 0.80   32  0.000    0.000   1.000  0.055   1.000  0.060
+ 0.80   64  0.000    0.000   1.000  0.008   1.000  0.009
+ 0.80  128  0.000    0.000   1.000  0.000   1.000  0.000
+ 0.90    8  0.247    0.246   1.000  0.321   1.000  0.323
+ 0.90   16  0.131    0.130   1.000  0.228   1.000  0.229
+ 0.90   32  0.032    0.032   1.000  0.115   1.000  0.119
+ 0.90   64  0.017    0.017   1.000  0.055   1.000  0.062
+ 0.90  128  0.000    0.000   1.000  0.003   1.000  0.005
+ 0.95    8  0.302    0.305   1.000  0.333   1.000  0.334
+ 0.95   16  0.176    0.175   1.000  0.266   1.000  0.266
+ 0.95   32  0.095    0.095   1.000  0.189   1.000  0.193
+ 0.95   64  0.053    0.053   1.000  0.129   1.000  0.138
+ 0.95  128  0.010    0.010   1.000  0.036   1.000  0.044
+ 0.99    8  0.334    0.338   1.000  0.346   1.000  0.346
+ 0.99   16  0.309    0.310   1.000  0.320   1.000  0.319
+ 0.99   32  0.261    0.261   1.000  0.294   1.000  0.296
+ 0.99   64  0.207    0.207   1.000  0.252   1.000  0.255
+ 0.99  128  0.146    0.146   1.000  0.218   1.000  0.225
+ 1.00    8  0.358    0.360   1.000  0.351   1.000  0.351
+ 1.00   16  0.330    0.330   1.000  0.327   1.000  0.327
+ 1.00   32  0.322    0.322   1.000  0.322   1.000  0.322
+ 1.00   64  0.320    0.320   1.000  0.320   1.000  0.320
+ 1.00  128  0.322    0.322   1.000  0.323   1.000  0.321
+
+calibration  mean bayes_err=0.1416  mean gap=0.1416
+H1 (rho=1,N>=32): SFT ver=1.000 err=0.322 | RL ver=1.000 err=0.321
+H2 sft: Spearman(gap, OOD err) = 0.869 [0.857,0.880] over 1800 runs
+   LOEO-CV R^2 using [gap]: 0.762
+   LOEO-CV R^2 using [logN+rho]: -0.274
+   LOEO-CV R^2 using [logN+rho+gap]: 0.777
+H2 rl: Spearman(gap, OOD err) = 0.867 [0.854,0.878] over 1800 runs
+   LOEO-CV R^2 using [gap]: 0.749
+   LOEO-CV R^2 using [logN+rho]: -0.259
+   LOEO-CV R^2 using [logN+rho+gap]: 0.764
+##### exp2_interventions
+
+=== rho=0.95 channel=label  (R=150 rules, N0=24, sem. error of Gibbs learner) ===
+method          err@0  err@4  err@8  err@16 err@24   budget-to-err<=5%   AUC(err, B<=24)
+random          0.150  0.002  0.000  0.000  0.000       0.65          0.0085
+learner_unc     0.150  0.000  0.000  0.000  0.000       0.52          0.0068
+vote_entropy    0.150  0.000  0.000  0.000  0.000       0.47          0.0062
+eig_binary      0.150  0.000  0.000  0.000  0.000       0.47          0.0061
+oracle          0.150  0.000  0.000  0.000  0.000       0.46          0.0060
+   AUC-error reduction vs random: learner_unc   +0.0018 [+0.0004,+0.0033] Holm p=0.0124
+   AUC-error reduction vs random: vote_entropy  +0.0024 [+0.0011,+0.0038] Holm p=0.0004
+   AUC-error reduction vs random: eig_binary    +0.0024 [+0.0012,+0.0039] Holm p=0.0004
+   AUC-error reduction vs random: oracle        +0.0025 [+0.0013,+0.0040] Holm p=0.0004
+
+=== rho=0.95 channel=binary  (R=150 rules, N0=24, sem. error of Gibbs learner) ===
+method          err@0  err@4  err@8  err@16 err@24   budget-to-err<=5%   AUC(err, B<=24)
+random          0.150  0.003  0.001  0.000  0.000       0.75          0.0091
+learner_unc     0.150  0.004  0.000  0.000  0.000       0.54          0.0071
+vote_entropy    0.150  0.003  0.000  0.000  0.000       0.51          0.0066
+eig_binary      0.150  0.000  0.000  0.000  0.000       0.49          0.0062
+oracle          0.150  0.000  0.000  0.000  0.000       0.48          0.0062
+   AUC-error reduction vs random: learner_unc   +0.0020 [+0.0007,+0.0036] Holm p=0.0040
+   AUC-error reduction vs random: vote_entropy  +0.0025 [+0.0012,+0.0039] Holm p=0.0004
+   AUC-error reduction vs random: eig_binary    +0.0029 [+0.0015,+0.0046] Holm p=0.0004
+   AUC-error reduction vs random: oracle        +0.0029 [+0.0015,+0.0046] Holm p=0.0004
+
+=== rho=1.0 channel=label  (R=150 rules, N0=24, sem. error of Gibbs learner) ===
+method          err@0  err@4  err@8  err@16 err@24   budget-to-err<=5%   AUC(err, B<=24)
+random          0.322  0.004  0.000  0.000  0.000       1.60          0.0205
+learner_unc     0.322  0.000  0.000  0.000  0.000       1.02          0.0131
+vote_entropy    0.322  0.000  0.000  0.000  0.000       1.00          0.0129
+eig_binary      0.322  0.000  0.000  0.000  0.000       1.00          0.0129
+oracle          0.322  0.000  0.000  0.000  0.000       1.00          0.0129
+   AUC-error reduction vs random: learner_unc   +0.0074 [+0.0056,+0.0093] Holm p=0.0004
+   AUC-error reduction vs random: vote_entropy  +0.0076 [+0.0059,+0.0095] Holm p=0.0004
+   AUC-error reduction vs random: eig_binary    +0.0076 [+0.0059,+0.0095] Holm p=0.0004
+   AUC-error reduction vs random: oracle        +0.0076 [+0.0059,+0.0095] Holm p=0.0004
+
+=== rho=1.0 channel=binary  (R=150 rules, N0=24, sem. error of Gibbs learner) ===
+method          err@0  err@4  err@8  err@16 err@24   budget-to-err<=5%   AUC(err, B<=24)
+random          0.322  0.002  0.000  0.000  0.000       1.61          0.0206
+learner_unc     0.322  0.000  0.000  0.000  0.000       1.02          0.0131
+vote_entropy    0.322  0.000  0.000  0.000  0.000       1.00          0.0129
+eig_binary      0.322  0.000  0.000  0.000  0.000       1.00          0.0129
+oracle          0.322  0.000  0.000  0.000  0.000       1.00          0.0129
+   AUC-error reduction vs random: learner_unc   +0.0074 [+0.0056,+0.0093] Holm p=0.0004
+   AUC-error reduction vs random: vote_entropy  +0.0077 [+0.0059,+0.0095] Holm p=0.0004
+   AUC-error reduction vs random: eig_binary    +0.0077 [+0.0059,+0.0095] Holm p=0.0004
+   AUC-error reduction vs random: oracle        +0.0077 [+0.0059,+0.0095] Holm p=0.0004
+##### exp2b_longtail
+hidden-cell regime: truth has an exception on a cell absent from training (rho=1, N0=24)
+
+=== channel=label: semantic error of Gibbs learner vs. budget (R=150 rules) ===
+method          err@0  err@4  err@8  err@16 err@30   budget-to-err<=2%   AUC
+iid_train       0.359  0.357  0.357  0.357  0.356       31.00   0.3572
+random          0.359  0.053  0.041  0.027  0.013       17.35   0.0447
+vote_entropy    0.359  0.013  0.006  0.000  0.000        4.11   0.0207
+eig_binary      0.359  0.020  0.007  0.000  0.000        4.96   0.0186
+oracle          0.359  0.000  0.000  0.000  0.000        2.00   0.0214
+   AUC-error reduction vs random: vote_entropy  +0.0240 [+0.0207,+0.0272] Holm p=0.0003
+   AUC-error reduction vs random: eig_binary    +0.0261 [+0.0228,+0.0294] Holm p=0.0003
+   AUC-error reduction vs random: oracle        +0.0233 [+0.0202,+0.0264] Holm p=0.0003
+   channel-matched EIG vs vote-entropy: AUC-error reduction +0.0021 [+0.0007,+0.0036] p=0.0036 (positive => eig_binary better)
+   random counterfactual vs iid-train extra data: AUC-error +0.3126 [+0.3080,+0.3173]
+
+=== channel=binary: semantic error of Gibbs learner vs. budget (R=150 rules) ===
+method          err@0  err@4  err@8  err@16 err@30   budget-to-err<=2%   AUC
+iid_train       0.359  0.359  0.359  0.357  0.354       31.00   0.3572
+random          0.359  0.069  0.051  0.039  0.023       25.41   0.0560
+vote_entropy    0.359  0.048  0.007  0.000  0.000        6.23   0.0308
+eig_binary      0.359  0.034  0.008  0.000  0.000        6.39   0.0204
+oracle          0.359  0.002  0.000  0.000  0.000        3.67   0.0252
+   AUC-error reduction vs random: vote_entropy  +0.0253 [+0.0217,+0.0288] Holm p=0.0003
+   AUC-error reduction vs random: eig_binary    +0.0356 [+0.0325,+0.0388] Holm p=0.0003
+   AUC-error reduction vs random: oracle        +0.0308 [+0.0279,+0.0338] Holm p=0.0003
+   channel-matched EIG vs vote-entropy: AUC-error reduction +0.0103 [+0.0079,+0.0128] p=0.0001 (positive => eig_binary better)
+   random counterfactual vs iid-train extra data: AUC-error +0.3011 [+0.2968,+0.3056]
+##### exp3_learners
+rho=1, N0=32, R=100 rules; metrics averaged: verifier acc | semantic acc | shortcut rate
+ s   +B feedback   mode  ver    sem    shortcut
+1.0  none        sft   1.000  0.682  0.500
+1.0  none        rl    1.000  0.683  0.499
+1.0  iid_more    sft   1.000  0.683  0.499
+1.0  iid_more    rl    1.000  0.682  0.500
+1.0  random_cf   sft   1.000  0.979  0.033
+1.0  random_cf   rl    1.000  0.975  0.039
+1.0  eig         sft   1.000  0.981  0.029
+1.0  eig         rl    1.000  0.978  0.035
+3.0  none        sft   1.000  0.364  1.000
+3.0  none        rl    1.000  0.364  1.000
+3.0  iid_more    sft   1.000  0.364  1.000
+3.0  iid_more    rl    1.000  0.364  1.000
+3.0  random_cf   sft   1.000  0.704  0.441
+3.0  random_cf   rl    0.993  0.651  0.524
+3.0  eig         sft   1.000  0.712  0.429
+3.0  eig         rl    0.994  0.667  0.499
+
+Paired tests on semantic accuracy (Holm-corrected within block):
+  s=1.0 sft: iid_more - none         +0.001 [-0.001,+0.002]  p_holm=1.0000
+  s=1.0 sft: random_cf - none        +0.296 [+0.290,+0.302]  p_holm=0.0009
+  s=1.0 sft: eig - none              +0.299 [+0.292,+0.306]  p_holm=0.0009
+  s=1.0 sft: eig - random_cf         +0.003 [-0.006,+0.011]  p_holm=1.0000
+  s=1.0 rl: iid_more - none          -0.001 [-0.002,+0.000]  p_holm=1.0000
+  s=1.0 rl: random_cf - none         +0.292 [+0.285,+0.298]  p_holm=0.0009
+  s=1.0 rl: eig - none               +0.295 [+0.288,+0.302]  p_holm=0.0009
+  s=1.0 rl: eig - random_cf          +0.003 [-0.006,+0.012]  p_holm=1.0000
+  s=1.0 B=0: rl - sft                +0.001 [-0.000,+0.002]  p_holm=1.0000
+  s=3.0 sft: iid_more - none         +0.000 [+0.000,+0.000]  p_holm=1.0000
+  s=3.0 sft: random_cf - none        +0.340 [+0.319,+0.361]  p_holm=0.0009
+  s=3.0 sft: eig - none              +0.348 [+0.327,+0.369]  p_holm=0.0009
+  s=3.0 sft: eig - random_cf         +0.008 [-0.020,+0.036]  p_holm=1.0000
+  s=3.0 rl: iid_more - none          +0.000 [+0.000,+0.000]  p_holm=1.0000
+  s=3.0 rl: random_cf - none         +0.287 [+0.264,+0.310]  p_holm=0.0009
+  s=3.0 rl: eig - none               +0.303 [+0.279,+0.327]  p_holm=0.0009
+  s=3.0 rl: eig - random_cf          +0.016 [-0.017,+0.048]  p_holm=1.0000
+  s=3.0 B=0: rl - sft                +0.000 [+0.000,+0.000]  p_holm=1.0000
+
+H3 dynamics (rho=1, s=3, N0=32, no interventions): verifier vs semantic accuracy over training
+  sft: t=25: ver=1.00 sem=0.36 short=1.00  t=100: ver=1.00 sem=0.36 short=1.00  t=300: ver=1.00 sem=0.36 short=1.00  t=1000: ver=1.00 sem=0.36 short=1.00  t=3000: ver=1.00 sem=0.36 short=1.00
+  rl: t=25: ver=1.00 sem=0.36 short=1.00  t=100: ver=1.00 sem=0.36 short=1.00  t=300: ver=1.00 sem=0.36 short=1.00  t=1000: ver=1.00 sem=0.36 short=1.00  t=3000: ver=1.00 sem=0.36 short=1.00

@@ -1,0 +1,6 @@
+modal
+numpy
+scipy
+pandas
+matplotlib
+ipykernel
