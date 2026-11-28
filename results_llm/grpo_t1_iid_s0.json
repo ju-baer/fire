@@ -1,0 +1,1 @@
+{"pre": {"sem_acc": 0.0546875, "ver_acc": 0.0425531914893617, "shortcut_rate": 0.0375, "invalid": 0.0}, "post": {"sem_acc": 0.25, "ver_acc": 0.2553191489361702, "shortcut_rate": 0.3, "invalid": 0.0}, "elapsed_s": 107.77421522140503, "versions": {"torch": "2.15.0+cu132", "transformers": "5.24.1"}, "gpu": "NVIDIA L4", "meta": {"task": 1, "cond": "iid", "method": "grpo", "seed": 0}}
